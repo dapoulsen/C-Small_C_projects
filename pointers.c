@@ -5,6 +5,11 @@ void min_max(int, int, int, int*, int*);
 
 int main(void){
 
+    int i = 10;
+    int *p = &i;
+    *p = *p + 5;
+    int j = *p * 2;
+    printf("%d %d\n", i, j);
 
     int val1 = 10;
     int val2 = 20;
