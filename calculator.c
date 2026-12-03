@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-int get_int(void);
+int get_int(int*);
 char get_operator(void);
 
 int add(int a, int b){
@@ -15,51 +15,59 @@ int multiply(int a, int b) {
     return a * b;
 }
 
-float divide(int a, float b){
+int divide(int a, float b, float *result){
     if (b == 0){
         printf("You cant divide by 0.\n");
-        return 0;
+        return 1;
     }
-    return a / b;
+    *result = a / b;
+    return 0;
 }
 
 int main(void){
+    int input1 = 0;
+    int input2 = 0;
 
-    int num1 = get_int();
-    int num2 = get_int();
+    int success1 = get_int(&input1);
+    int success2 = get_int(&input2);
+    if (success1 == 1 || success2 == 1){
+        return 1;
+    }
     char operator = get_operator();
     float result = 0;
+    int status = divide(input1, input2, &result); 
     switch (operator)
     {
     case '+':
-        result = add(num1, num2);
+        result = add(input1, input2);
         break;
     case '-':
-        result = subtract(num1, num2);
+        result = subtract(input1, input2);
         break;
     case '/':
-        result = divide(num1, num2); 
+        if (status == 1) return 1;
         break;
     case '*':
-        result = multiply(num1, num2);
+        result = multiply(input1, input2);
         break;
     default :
         printf("Error with operator.\n");
         return 1;
     }
     
-    printf("%d %c %d = %f\n", num1, operator, num2, result);
+    printf("%d %c %d = %f\n", input1, operator, input2, result);
     
 }
 
-int get_int(void){
+int get_int(int *result){
     int input = 0;
     printf("Enter a number:\n");
     if (scanf("%d", &input) != 1){
         printf("That was not a number.\n");
-        return -2222;
+        return 1;
     }
-    return input;
+    *result = input;
+    return 0;
 }
 
 char get_operator(void){
@@ -71,7 +79,7 @@ char get_operator(void){
     }
     if (op != '+' && op != '-' && op != '/' && op != '*'){
         printf("You didn't input a valid operator.\n");
-        return '?';
+        return 1;
     }
     return op;
 }
