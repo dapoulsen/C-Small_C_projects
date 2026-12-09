@@ -1,7 +1,7 @@
 #include <stdio.h>
 
 struct student {
-    char *name;
+    char name[32];
     int id;
     float grade;
 };
@@ -20,15 +20,16 @@ int main(void){
 
 
     fp = fopen("student.bin", "rb");
-    unsigned char c;
-    while (fread(&c, sizeof(char), 1, fp) > 0)
-    {
-        printf("%d\n",c);
+    if (fp != NULL){
+        unsigned char c;
+        while (fread(&c, sizeof(char), 1, fp) > 0)
+        {
+            printf("%d\n",c);
+        }
     }
+    
     
     fclose(fp);
 
-
-
-
+    return 0;
 }
